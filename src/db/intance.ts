@@ -7,6 +7,7 @@ export const sequelize = new Sequelize(
     {
         host: process.env.DATABASE_HOST,
         dialect: 'postgres',
+        port: Number(process.env.DB_PORT) || 5432,
         logging: false,
     }
 );
