@@ -2,7 +2,7 @@ import { FastifyInstance } from "fastify";
 import UserRegisterRoutes from "../routes/user-Register-Routes";
 import userLoginRoutes from "../routes/user-Login-Routes";
 
-const basePrefix = "/bookServices/api/";
+const basePrefix = "/bgmiTournaments/api/";
 
 export default async function bgmiTournamentsRoutes(app: FastifyInstance) {
 

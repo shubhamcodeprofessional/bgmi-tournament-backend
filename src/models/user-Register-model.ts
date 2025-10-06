@@ -6,7 +6,6 @@ class userRegisterModel extends Model {
     userPassword: string | undefined;
     userEmail: any;
     userName: any;
-    user_cartItems: any;
 }
 
 userRegisterModel.init({
@@ -35,16 +34,6 @@ userRegisterModel.init({
     created_on: {
         type: DataTypes.DOUBLE,
         allowNull: true,
-    },
-    is_enabled: {
-        type: DataTypes.BOOLEAN,
-        allowNull: false,
-        defaultValue: true
-    },
-    is_deleted: {
-        type: DataTypes.BOOLEAN,
-        allowNull: false,
-        defaultValue: false
     }
 }, {
     sequelize,

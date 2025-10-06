@@ -45,7 +45,6 @@ export const registerUserController = async (
             userId: savedData.userId,
             userEmail: savedData.userEmail,
             userName: savedData.userName,
-            user_cartItems: savedData.user_cartItems,
         };
         const token = jwt.sign(tokenPayload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
 

@@ -11,12 +11,11 @@ const app = fastify({
   // logger removed
 });
 
-// Register CORS plugin
 app.register(cors, {
-  origin: "*",
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: false,
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: false,
 });
 
 // Register fastify-cookie globally
@@ -31,18 +30,18 @@ sequelize.sync();
 
 const port = Number(process.env.PORT) || 3000;
 const start = async () => {
-  try {
-    const dbStatus = await checkDatabaseConnection();
-    if (!dbStatus.connected) {
-      throw new Error(dbStatus.message);
-    }
+    try {
+        const dbStatus = await checkDatabaseConnection();
+        if (!dbStatus.connected) {
+        throw new Error(dbStatus.message);
+        }
 
-    await app.listen({ port });
-    console.log(`Server listening on port ${port}`);
-  } catch (err) {
-    console.error(err);
-    process.exit(1);
-  }
+        await app.listen({ port });
+        console.log(`Server listening on port ${port}`);
+    } catch (err) {
+        console.error(err);
+        process.exit(1);
+    }
 };
 
 start();
