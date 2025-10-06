@@ -1,20 +1,21 @@
 import { Sequelize } from 'sequelize';
-import { config } from '../db/db';
+import dotenv from 'dotenv';
+dotenv.config();
 
-const sequelize = new Sequelize(
-  config.database.database || '',
-  config.database.user || '',
-  config.database.password,
-  {
-    host: config.database.host,
-    dialect: 'mysql',
-  }
-);
-
+const sequelize = new Sequelize(process.env.DATABASE_URL!, {
+  dialect: 'postgres',
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false,
+    },
+  },
+  logging: false,
+});
 
 const checkDatabaseConnection = async () => {
   try {
-    await sequelize.authenticate(); 
+    await sequelize.authenticate();
     console.log('Database connected successfully');
     return { connected: true, message: 'Database connected successfully' };
   } catch (error) {
