@@ -1,8 +1,15 @@
-import fp from 'fastify-plugin';
-import pino from 'pino';
+import fastify from "fastify";
 
-export default fp(async (fastify) => {
-  fastify.register(require('fastify-pino'), {
-    logger: pino(),
-  });
+const app = fastify({
+    logger: {
+        level: "info",
+        transport: {
+            target: "pino-pretty", // optional, for pretty console output
+            options: {
+                colorize: true,
+                translateTime: "SYS:standard",
+                ignore: "pid,hostname",
+            },
+        },
+    },
 });
