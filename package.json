@@ -2,8 +2,9 @@
   "name": "bgmi-tournament-backend",
   "version": "1.0.0",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-  "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+  "dev": "ts-node-dev --transpile-only --loader ts-node/esm src/app.ts",
   "build": "tsc",
   "start": "node dist/server.js"
   },
@@ -15,12 +16,18 @@
     "@fastify/cors": "^11.1.0",
     "@fastify/helmet": "^13.0.2",
     "@fastify/jwt": "^10.0.0",
+    "bcrypt": "^6.0.0",
     "dotenv": "^17.2.3",
     "fastify": "^5.6.1",
-    "fastify-plugin": "^5.1.0"
+    "fastify-cookie": "^5.6.1",
+    "fastify-plugin": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "sequelize": "^6.37.7"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/dotenv": "^6.1.1",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.6.2",
     "nodemon": "^3.1.10",
     "ts-node-dev": "^2.0.0",
