@@ -5,6 +5,7 @@ class userRegisterModel extends Model {
     userId: any;
     userPassword: string | undefined;
     userEmail: any;
+    userPhone: any;
     userName: any;
 }
 
@@ -20,6 +21,11 @@ userRegisterModel.init({
     },
     userEmail: {
         type: DataTypes.STRING,
+        allowNull: false,
+        unique: true
+    },
+    userPhone: {
+        type: DataTypes.STRING, 
         allowNull: false,
         unique: true
     },

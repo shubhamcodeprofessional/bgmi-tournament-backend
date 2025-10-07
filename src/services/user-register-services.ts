@@ -12,11 +12,13 @@ export const checkIfUserExists = async (email: string) => {
 
 export const createUserService = async (userData: Partial<UserRegisterInterface>) => {
     try {
+        console.log("👉 userData received in service:", userData);
         return await userRegisterModel.create(userData);
     } catch (error) {
         throw new Error(`Error creating user: ${(error as Error).message}`);
     }
 };
+
 
 export const hashPasswordService = async (password: string) => {
     try {
