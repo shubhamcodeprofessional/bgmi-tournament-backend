@@ -23,7 +23,7 @@ app.register(fastifyCookie, {
 
 app.register(bgmiTournamentsRoutes);
 
-const port = Number(process.env.PORT) || 3000;
+const port = Number(process.env.PORT) || 3001;
 
 const start = async () => {
   try {

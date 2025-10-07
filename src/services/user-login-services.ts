@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 import { UserRegisterInterface } from "../interfaces/user-Register-interface";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your_secret_key";
-const JWT_EXPIRES_IN = "1m";
+const JWT_EXPIRES_IN = "10h";
 
 export const findUserByEmail = async (email: string) => {
     try {
