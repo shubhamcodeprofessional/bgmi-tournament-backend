@@ -55,28 +55,28 @@ UserSquadModel.init(
         },
 
         // === Mandatory Players ===
-        player1Id: { type: DataTypes.UUID, allowNull: false },
+        player1Id: { type: DataTypes.STRING, allowNull: false },
         player1ProfileName: { type: DataTypes.STRING, allowNull: false },
         player1Whatsapp: { type: DataTypes.STRING, allowNull: false },
 
-        player2Id: { type: DataTypes.UUID, allowNull: false },
+        player2Id: { type: DataTypes.STRING, allowNull: false },
         player2ProfileName: { type: DataTypes.STRING, allowNull: false },
         player2Whatsapp: { type: DataTypes.STRING, allowNull: false },
 
-        player3Id: { type: DataTypes.UUID, allowNull: false },
+        player3Id: { type: DataTypes.STRING, allowNull: false },
         player3ProfileName: { type: DataTypes.STRING, allowNull: false },
         player3Whatsapp: { type: DataTypes.STRING, allowNull: false },
 
-        player4Id: { type: DataTypes.UUID, allowNull: false },
+        player4Id: { type: DataTypes.STRING, allowNull: false },
         player4ProfileName: { type: DataTypes.STRING, allowNull: false },
         player4Whatsapp: { type: DataTypes.STRING, allowNull: false },
 
         // === Optional Substitutes ===
-        substitute1Id: { type: DataTypes.UUID, allowNull: true },
+        substitute1Id: { type: DataTypes.STRING, allowNull: true },
         substitute1ProfileName: { type: DataTypes.STRING, allowNull: true },
         substitute1Whatsapp: { type: DataTypes.STRING, allowNull: true },
 
-        substitute2Id: { type: DataTypes.UUID, allowNull: true },
+        substitute2Id: { type: DataTypes.STRING, allowNull: true },
         substitute2ProfileName: { type: DataTypes.STRING, allowNull: true },
         substitute2Whatsapp: { type: DataTypes.STRING, allowNull: true },
 
