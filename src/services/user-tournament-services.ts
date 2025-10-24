@@ -1,5 +1,6 @@
 import UserTournamentModel from "../models/user-tournament-model";
 import { UserTournamentInterface } from "../interfaces/user-tournament-info";
+import UserTournamentJoinModel from "../models/user-tournament-join-model";
 
 // 🟢 Create Tournament
 export const createTournament = async (data: UserTournamentInterface) => {
@@ -75,3 +76,35 @@ export const deleteTournament = async (tournamentId: string) => {
     throw new Error(`Error deleting tournament: ${(error as Error).message}`);
   }
 };
+
+
+// 🟢 Join Tournament
+export const joinTournament = async (userId: string, teamId: string, tournamentId: string) => {
+  try {
+    // Basic validation
+    if (!userId || !teamId || !tournamentId) {
+      throw new Error("userId, teamId, and tournamentId are required");
+    }
+
+    // Optional: Check if already joined (prevent duplicate entry)
+    const existingEntry = await UserTournamentJoinModel.findOne({
+      where: { userId, teamId, tournamentId },
+    });
+    if (existingEntry) {
+      throw new Error("User has already joined this tournament with the same team");
+    }
+
+    // Create a new join record
+    const joinedTournament = await UserTournamentJoinModel.create({
+      userId,
+      teamId,
+      tournamentId,
+      joined_on: new Date(),
+    });
+
+    return joinedTournament;
+  } catch (error) {
+    throw new Error(`Error joining tournament: ${(error as Error).message}`);
+  }
+};
+

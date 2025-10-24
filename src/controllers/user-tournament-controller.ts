@@ -159,3 +159,48 @@ export const deleteTournamentController = async (
     });
   }
 };
+
+
+
+// 🟢 Join Tournament Controller
+export const joinTournamentController = async (
+  request: FastifyRequest,
+  reply: FastifyReply
+) => {
+  const traceId = generateCustomUUID();
+  const { userId, teamId, tournamentId } = request.body as {
+    userId: string;
+    teamId: string;
+    tournamentId: string;
+  };
+
+  try {
+    if (!userId || !teamId || !tournamentId) {
+      return reply.status(400).send({
+        status_code: 400,
+        trace_id: traceId,
+        message: "userId, teamId, and tournamentId are required.",
+      });
+    }
+
+    const joinedTournament = await userTournamentServices.joinTournament(
+      userId,
+      teamId,
+      tournamentId
+    );
+
+    return reply.status(201).send({
+      status_code: 201,
+      trace_id: traceId,
+      message: "User joined the tournament successfully",
+      data: joinedTournament,
+    });
+  } catch (error) {
+    return reply.status(500).send({
+      status_code: 500,
+      trace_id: traceId,
+      message: "Error joining tournament",
+      error: (error as Error).message,
+    });
+  }
+};
