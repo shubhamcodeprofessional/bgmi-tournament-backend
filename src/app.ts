@@ -4,6 +4,7 @@ import cors from "@fastify/cors";
 import fastifyCookie from "fastify-cookie";
 import { sequelize, checkDatabaseConnection } from "./plugins/sequelize";
 import bgmiTournamentsRoutes from "./routes";
+import './db/associations';
 
 dotenv.config(); 
 

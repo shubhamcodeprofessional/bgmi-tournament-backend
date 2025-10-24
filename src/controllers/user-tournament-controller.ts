@@ -204,3 +204,40 @@ export const joinTournamentController = async (
     });
   }
 };
+
+
+// 🔵 Get Joined Tournament Info
+export const getJoinedTournamentInfoController = async (
+  request: FastifyRequest,
+  reply: FastifyReply
+) => {
+  const traceId = generateCustomUUID();
+  const { userId } = request.params as { userId: string };
+
+  try {
+    const joinedData = await userTournamentServices.getJoinedTournamentInfo(userId);
+
+    if (!joinedData || joinedData.length === 0) {
+      return reply.status(404).send({
+        status_code: 404,
+        trace_id: traceId,
+        message: "No joined tournaments found for this user",
+      });
+    }
+
+    return reply.status(200).send({
+      status_code: 200,
+      trace_id: traceId,
+      message: "Joined tournament info fetched successfully",
+      count: joinedData.length,
+      data: joinedData,
+    });
+  } catch (error) {
+    return reply.status(500).send({
+      status_code: 500,
+      trace_id: traceId,
+      message: "Error fetching joined tournament info",
+      error: (error as Error).message,
+    });
+  }
+};

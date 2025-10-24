@@ -1,6 +1,8 @@
 import UserTournamentModel from "../models/user-tournament-model";
 import { UserTournamentInterface } from "../interfaces/user-tournament-info";
 import UserTournamentJoinModel from "../models/user-tournament-join-model";
+import UserSquadModel from "../models/user-squad-model";
+import userRegisterModel from "../models/user-Register-model";
 
 // 🟢 Create Tournament
 export const createTournament = async (data: UserTournamentInterface) => {
@@ -108,3 +110,45 @@ export const joinTournament = async (userId: string, teamId: string, tournamentI
   }
 };
 
+
+export const getJoinedTournamentInfo = async (userId: string) => {
+  try {
+    if (!userId) throw new Error("userId is required");
+
+    const joinedTournaments = await UserTournamentJoinModel.findAll({
+      where: { userId },
+      include: [
+        {
+          model: UserTournamentModel,
+          as: "user_tournaments",
+          attributes: [
+            "tournamentName",
+            "dateTime",
+            "map",
+            "firstPrize",
+            "secondPrize",
+            "thirdPrize",
+          ],
+        },
+        {
+          model: UserSquadModel,
+          as: "user_squads",
+          attributes: ["teamName"],
+        },
+        {
+          model: userRegisterModel,
+          as: "users",
+          attributes: ["userId", "userName", "userEmail"],
+        },
+      ],
+      attributes: ["created_on"],
+      order: [["created_on", "DESC"]],
+    });
+
+    return joinedTournaments;
+  } catch (error) {
+    throw new Error(
+      `Error fetching joined tournament info: ${(error as Error).message}`
+    );
+  }
+};

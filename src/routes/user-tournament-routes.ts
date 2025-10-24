@@ -4,7 +4,8 @@ import {
   getTournamentByIdController,
   updateTournamentController,
   deleteTournamentController,
-  joinTournamentController
+  joinTournamentController,
+  getJoinedTournamentInfoController
 } from "../controllers/user-tournament-controller";
 import { FastifyInstance } from "fastify";
 
@@ -25,6 +26,8 @@ const TournamentRoutes = async (fastify: FastifyInstance) => {
   fastify.delete("/:tournamentId", deleteTournamentController);
 
   fastify.post("/join", joinTournamentController);
+
+  fastify.get("/joined/:userId", getJoinedTournamentInfoController);
 };
 
 export default TournamentRoutes;
