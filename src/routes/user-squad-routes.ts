@@ -1,4 +1,4 @@
-import { createSquadController, getAllSquadsController } from "../controllers/user-squad-controller";
+import { createSquadController, getAllSquadsController, updateSquadController, deleteSquadController } from "../controllers/user-squad-controller";
 import { FastifyInstance } from "fastify";
 
 const SquadRoutes = async (fastify: FastifyInstance) => {
@@ -9,8 +9,8 @@ const SquadRoutes = async (fastify: FastifyInstance) => {
   // You can later add more routes like:
   // fastify.get("/", getAllSquadsController);
   // fastify.get("/:id", getSquadByIdController);
-  // fastify.put("/:id", updateSquadController);
-  // fastify.delete("/:id", deleteSquadController);
+  fastify.put("/:teamId", updateSquadController);
+  fastify.delete("/:teamId", deleteSquadController);
 };
 
 export default SquadRoutes;
