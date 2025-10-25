@@ -128,12 +128,13 @@ export const getJoinedTournamentInfo = async (userId: string) => {
             "firstPrize",
             "secondPrize",
             "thirdPrize",
+            "matchFees"
           ],
         },
         {
           model: UserSquadModel,
           as: "user_squads",
-          attributes: ["teamName"],
+          attributes: ["teamName", "player1ProfileName", "player1Whatsapp", "player2ProfileName", "player2Whatsapp", "player3ProfileName", "player3Whatsapp", "player4ProfileName", "player4Whatsapp"],
         },
         {
           model: userRegisterModel,
