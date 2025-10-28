@@ -59,17 +59,17 @@ UserSquadModel.init(
         player1ProfileName: { type: DataTypes.STRING, allowNull: false },
         player1Whatsapp: { type: DataTypes.STRING, allowNull: false },
 
-        player2Id: { type: DataTypes.STRING, allowNull: false },
-        player2ProfileName: { type: DataTypes.STRING, allowNull: false },
-        player2Whatsapp: { type: DataTypes.STRING, allowNull: false },
+        player2Id: { type: DataTypes.STRING, allowNull: true },
+        player2ProfileName: { type: DataTypes.STRING, allowNull: true },
+        player2Whatsapp: { type: DataTypes.STRING, allowNull: true },
 
-        player3Id: { type: DataTypes.STRING, allowNull: false },
-        player3ProfileName: { type: DataTypes.STRING, allowNull: false },
-        player3Whatsapp: { type: DataTypes.STRING, allowNull: false },
+        player3Id: { type: DataTypes.STRING, allowNull: true },
+        player3ProfileName: { type: DataTypes.STRING, allowNull: true },
+        player3Whatsapp: { type: DataTypes.STRING, allowNull: true },
 
-        player4Id: { type: DataTypes.STRING, allowNull: false },
-        player4ProfileName: { type: DataTypes.STRING, allowNull: false },
-        player4Whatsapp: { type: DataTypes.STRING, allowNull: false },
+        player4Id: { type: DataTypes.STRING, allowNull: true },
+        player4ProfileName: { type: DataTypes.STRING, allowNull: true },
+        player4Whatsapp: { type: DataTypes.STRING, allowNull: true },
 
         // === Optional Substitutes ===
         substitute1Id: { type: DataTypes.STRING, allowNull: true },

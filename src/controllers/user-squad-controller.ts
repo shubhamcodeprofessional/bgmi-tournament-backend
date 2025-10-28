@@ -11,6 +11,7 @@ export const createSquadController = async (
     const squadData = request.body as UserSquadInterface;
 
     try {
+        // Basic validation
         if (!squadData.userId || !squadData.teamName) {
         return reply.status(400).send({
             status_code: 400,
@@ -19,25 +20,27 @@ export const createSquadController = async (
         });
         }
 
-        const requiredPlayers = [1, 2, 3, 4];
-        const playerIdKeys = ["player1Id", "player2Id", "player3Id", "player4Id"] as const;
-        const playerProfileNameKeys = ["player1ProfileName", "player2ProfileName", "player3ProfileName", "player4ProfileName"] as const;
-        const playerWhatsappKeys = ["player1Whatsapp", "player2Whatsapp", "player3Whatsapp", "player4Whatsapp"] as const;
+        // Check at least 1 player data is provided
+        const playerSets = [
+        ["player1Id", "player1ProfileName", "player1Whatsapp"],
+        ["player2Id", "player2ProfileName", "player2Whatsapp"],
+        ["player3Id", "player3ProfileName", "player3Whatsapp"],
+        ["player4Id", "player4ProfileName", "player4Whatsapp"],
+        ] as const;
 
-        for (let i = 0; i < requiredPlayers.length; i++) {
-        if (
-            !squadData[playerIdKeys[i]] ||
-            !squadData[playerProfileNameKeys[i]] ||
-            !squadData[playerWhatsappKeys[i]]
-        ) {
-            return reply.status(400).send({
+        const validPlayers = playerSets.filter(([id, name, phone]) => 
+        squadData[id] && squadData[name] && squadData[phone]
+        );
+
+        if (validPlayers.length === 0) {
+        return reply.status(400).send({
             status_code: 400,
             trace_id: traceId,
-            message: `Player ${requiredPlayers[i]} info (ID, Profile Name, WhatsApp) is required.`,
-            });
-        }
+            message: "At least one player info (ID, Profile Name, WhatsApp) is required.",
+        });
         }
 
+        // Create squad
         const createdSquad = await userSquadServices.createSquad(squadData);
 
         return reply.status(201).send({
@@ -55,6 +58,7 @@ export const createSquadController = async (
         });
     }
 };
+
 
 export const getAllSquadsController = async (
     request: FastifyRequest,
